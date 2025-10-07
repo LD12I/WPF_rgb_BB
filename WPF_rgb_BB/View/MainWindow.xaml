@@ -1,0 +1,44 @@
+﻿<Window x:Class="WPF_rgb_BB.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPF_rgb_BB"
+        mc:Ignorable="d"
+        Title="Color Picker v1-" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <Button Grid.RowSpan="5" Background="{Binding ButtonColor}" />
+        <Label HorizontalAlignment="Right" Grid.Row="4" VerticalAlignment="Bottom" Content="{Binding ButtonText}"/>
+        <Button Grid.Column="1" Grid.Row="4" Command="{Binding PickColorCommand}" Margin="20,10,20,10" Content="Change Color" FontSize="20"/>
+
+        <Menu Height="20px" VerticalAlignment="Top">
+            <MenuItem Header="Reset" Command="{Binding manucommand}" CommandParameter="RESET"/>
+            <MenuItem Header="Save" Command="{Binding manucommand}" CommandParameter="SAVE"/>
+            <MenuItem Header="Load" Command="{Binding manucommand}" CommandParameter="LOAD"/>
+            <MenuItem Header="Exit" Command="{Binding manucommand}" CommandParameter="EXIT"/>
+        </Menu>
+
+
+        <Label Content="{Binding Red}" Grid.Column="1" />
+        <Slider Value="{Binding Red}" Grid.Column="1" Minimum="0" Maximum="255" Margin="20" VerticalAlignment="Center"/>
+        
+        <Label Content="{Binding Green}" Grid.Column="1" Grid.Row="1"/>
+        <Slider Value="{Binding Green}" Grid.Column="1" Grid.Row="1" Minimum="0" Maximum="255" Margin="20" VerticalAlignment="Center"/>
+        
+        <Label Content="{Binding Blue}" Grid.Row="2" Grid.Column="1"/>
+        <Slider Value="{Binding Blue}" Grid.Column="1" Grid.Row="2" Minimum="0" Maximum="255" Margin="20" VerticalAlignment="Center"/>
+
+    </Grid>
+</Window>
